@@ -22,8 +22,7 @@ class spi_pll_cfg_seq extends spi_base_seq;
         bit locked = 1'b0;
 
         `uvm_info("PLL_CFG_SEQ", $sformatf(
-            "configurando pll com PLL-DIV_SELL=%02b (divisor /%0d)",
-            div_sel, (1 << div_sel)
+            "configurando pll com PLL-DIV_SELL=%02b (divisor /%0d)", div_sel, (1 << div_sel)
         ), UVM_LOW)
 
         //pll desligado, divisor programado

@@ -106,7 +106,3 @@ class dut_cfg_test extends uvm_test;
 
 endclass : dut_cfg_test
 
-
-
-
-//verdi -dbdir ./simv.daidir -ssf dut_cfg.fsdb &

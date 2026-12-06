@@ -1,11 +1,3 @@
-// CAMINHO DE DADOS (estimulo):
-//   1. A SEQUENCE cria este objeto e randomiza rwb/addr/wdata.
-//   2. O objeto viaja: sequence -> sequencer -> driver.
-//   3. O DRIVER serializa os campos em um frame de 40 bits no pino mosi.
-//   4. Em uma leitura (rwb=1), o driver captura o miso do segundo frame e
-//    preenche rdata NO MESMO OBJETO. Como start_item/finish_item nao
-//      clonam o objeto, a sequence enxerga rdata depois do finish_item.
-
 class spi_seq_item extends uvm_sequence_item;
 
     // Campos de estimulo (randomizados pela sequence, usados pelo driver)

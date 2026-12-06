@@ -1,22 +1,3 @@
-// ----------------------------------------------------------------------------
-// Driver SPI: o TB faz o papel de MESTRE SPI (Mode 0, MSB-first).
-//
-// LOGICA DE FUNCIONAMENTO:
-//   - Recebe um spi_seq_item do sequencer (get_next_item).
-//   - Monta o frame de 40 bits: {rwb, addr[5:0], rsv=0, data[31:0]}.
-//   - WRITE (rwb=0): envia 1 frame e pronto.
-//   - READ  (rwb=1): precisa de 2 frames (regra do minisoc_spi):
-//       Frame A: rwb=1 + addr  -> o DUT guarda o valor lido em read_data_sys.
-//       Frame B: rwb=1 + NOP   -> enquanto o TB desloca o frame B no mosi,
-//                                 o DUT desloca read_data_sys no miso.
-//       O dado lido fica nos bits [31:0] do que foi capturado no miso.
-//
-// TIMING (Mode 0):
-//   - mosi e trocado enquanto sclk esta em 0 (o DUT amostra na SUBIDA).
-//   - miso e trocado pelo DUT na DESCIDA, entao o mestre amostra na SUBIDA.
-//   - Entre frames, cs_n sobe por cs_idle_time para o evento de frame
-//     cruzar o CDC sclk -> clk de 2 GHz dentro do DUT.
-// ----------------------------------------------------------------------------
 class spi_driver extends uvm_driver #(spi_seq_item);
     `uvm_component_utils(spi_driver)
 
@@ -68,7 +49,26 @@ class spi_driver extends uvm_driver #(spi_seq_item);
             drive_frame({1'b1, REG_NOP, 1'b0, 32'h0}, rx_frame);
 
             // O dado lido esta nos 32 bits baixos do frame de resposta
-            item.rdata = rx_frame[31:0];
+         class spi_driver extends uvm_driver #(spi_seq_item);
+    `uvm_component_utils(spi_driver)
+
+    localparam bit [5:0] REG_NOP = 6'h3F; // endereco usado na fase B da leitura
+
+    virtual spi_if vif;
+    spi_cfg        cfg;
+
+    function new(string name = "spi_driver", uvm_component parent = null);
+        super.new(name, parent);
+    endfunction
+
+    virtual function void build_phase(uvm_phase phase);
+        super.build_phase(phase);
+        if (!uvm_config_db#(spi_cfg)::get(this, "", "cfg", cfg))
+            `uvm_fatal("SPI_DRV", "Nao foi possivel obter spi_cfg do config.db")
+        vif = cfg.vif;
+    endfunction
+
+   item.rdata = rx_frame[31:0];
             `uvm_info("SPI_DRV", $sformatf("READ  addr=0x%02h data=0x%08h",
                         item.addr, item.rdata), UVM_MEDIUM)
         end

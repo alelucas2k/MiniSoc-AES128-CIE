@@ -1,42 +1,3 @@
-// ============================================================================
-// Monitor de Clock de Referência / PLL
-// ============================================================================
-//
-// CAMINHO DE DADOS:
-//   sondas da clk_pll_if --> monitor --> ap (analysis port) --> listener/scb
-//
-// Três threads em paralelo, com responsabilidades separadas:
-//
-//   THREAD 1 - Checagem contínua do clock de referência (REQ-CLK-01)
-//       Mede período e tempo em nível alto a cada ciclo e compara com
-//       500 ps ± 50 ps. Só PUBLICA quando o valor muda ou quando há
-//       violação (ver nota sobre throttling abaixo).
-//
-//   THREAD 2 - Watchdog de perda de clock
-//       Acusa se a referência ficar parada por mais que max_clk_loss_timeout.
-//
-//   THREAD 3 - Observação do PLL (REQ-PLL-01 e tabela 4.1 do Block Guide)
-//       A cada vez que o software liga o PLL via SPI, mede a latência de
-//       lock em ciclos de referência e o período do sys_clk, comparando
-//       com o divisor latchado.
-//
-//
-// POR QUE ESTE MONITOR SÓ OBSERVA O PLL (e não o dirige):
-//   O PLL não tem pinos na fronteira do chip. O i_enable e o i_div_sel vêm
-//   dos registradores SPI e as saídas o_clk/o_locked são internas; no top_tb
-//   elas chegam nesta interface por sondas hierárquicas. O estímulo do PLL
-//   é produzido pelo agente de SPI (spi_pll_enable_seq); aqui só se observa.
-//
-//
-// NOTA SOBRE THROTTLING DA PUBLICAÇÃO:
-//   A thread 1 mede a cada ciclo, mas publicar um item por ciclo geraria
-//   dezenas de milhares de transações numa simulação de dezenas de µs (o
-//   pll_div_test roda ~41 µs). A medição continua ciclo a ciclo — o que
-//   importa para pegar glitch —, porém o item só vai para o analysis port
-//   quando o período medido MUDA ou quando há violação. Numa corrida
-//   saudável isso dá um único item de referência, mais um por ativação
-//   do PLL vinda da thread 3.
-// ============================================================================
 class clk_pll_monitor extends uvm_monitor;
     `uvm_component_utils(clk_pll_monitor)
 
@@ -123,9 +84,7 @@ class clk_pll_monitor extends uvm_monitor;
                         item.pll_enable         = vif.pll_enable;
                         item.pll_div_sel        = vif.pll_div_sel;
                         item.pll_locked         = vif.pll_locked;
-                        // Campos de PLL ficam zerados aqui: quem os preenche
-                        // é a thread 3. Não gravamos o período da REFERÊNCIA
-                        // num campo chamado measured_sys_clk_period_ps.
+                        
                         item.measured_sys_clk_period_ps = 0;
                         item.lock_latency_ref_cycles    = 0;
 
@@ -193,22 +152,18 @@ class clk_pll_monitor extends uvm_monitor;
                     lock_cycles = int'(((t_locked - t_enable) / 1ns) / expected_period_ns);
 
                     // 3. Mede o período do sys_clk
-                    // A primeira borda é descartada de propósito: o gate do
-                    // clock no RTL abre numa borda de descida da referência,
-                    // então a primeira borda do sys_clk pode não representar
-                    // um período em regime permanente.
                     @(posedge vif.sys_clk);
                     @(posedge vif.sys_clk); t_sys0 = $realtime;
                     @(posedge vif.sys_clk); t_sys1 = $realtime;
                     sys_period_ns = (t_sys1 - t_sys0) / 1ns;
 
-                    // --- 4. Período esperado pela tabela 4.1 --------------
+                    //Período esperado pela tabela 4.1
                     //   00 -> /1 -> 2.000 GHz     10 -> /4 -> 500 MHz
                     //   01 -> /2 -> 1.000 GHz     11 -> /8 -> 250 MHz
                     expected_sys_ns  = expected_period_ns * (1 << div_sel_sampled);
                     sys_tolerance_ns = period_tolerance_ns * (1 << div_sel_sampled);
 
-                    // --- 5. Checagens 
+                    //5. Checagens 
                     if ((sys_period_ns < (expected_sys_ns - sys_tolerance_ns)) ||
                         (sys_period_ns > (expected_sys_ns + sys_tolerance_ns)))
                         `uvm_error("SYS_CLK_PERIOD_VIOLATION", $sformatf(
