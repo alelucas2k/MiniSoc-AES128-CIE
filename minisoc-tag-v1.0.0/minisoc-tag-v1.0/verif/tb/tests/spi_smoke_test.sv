@@ -1,9 +1,3 @@
-`ifndef SPI_SMOKE_TEST_SV
-`define SPI_SMOKE_TEST_SV
-
-`include "rst_init_seq.sv"
-`include "spi_smoke_seq.sv"
-
 import minisoc_env_pkg::*; 
 
 // ----------------------------------------------------------------------------
@@ -90,5 +84,3 @@ class spi_smoke_test extends uvm_test;
     endtask
 
 endclass : spi_smoke_test
-
-`endif

@@ -1,9 +1,3 @@
-`ifndef MEM_SMOKE_TEST_SV
-`define MEM_SMOKE_TEST_SV
-
-`include "rst_init_seq.sv"
-`include "mem_smoke_seq.sv"
-
 import minisoc_env_pkg::*; 
 
 
@@ -91,4 +85,3 @@ class mem_smoke_test extends uvm_test;
 
 endclass : mem_smoke_test
 
-`endif

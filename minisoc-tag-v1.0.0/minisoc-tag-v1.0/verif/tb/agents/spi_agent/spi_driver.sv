@@ -47,28 +47,9 @@ class spi_driver extends uvm_driver #(spi_seq_item);
 
             // Frame B: desloca o valor pedido para fora pelo miso
             drive_frame({1'b1, REG_NOP, 1'b0, 32'h0}, rx_frame);
+        
 
-            // O dado lido esta nos 32 bits baixos do frame de resposta
-         class spi_driver extends uvm_driver #(spi_seq_item);
-    `uvm_component_utils(spi_driver)
-
-    localparam bit [5:0] REG_NOP = 6'h3F; // endereco usado na fase B da leitura
-
-    virtual spi_if vif;
-    spi_cfg        cfg;
-
-    function new(string name = "spi_driver", uvm_component parent = null);
-        super.new(name, parent);
-    endfunction
-
-    virtual function void build_phase(uvm_phase phase);
-        super.build_phase(phase);
-        if (!uvm_config_db#(spi_cfg)::get(this, "", "cfg", cfg))
-            `uvm_fatal("SPI_DRV", "Nao foi possivel obter spi_cfg do config.db")
-        vif = cfg.vif;
-    endfunction
-
-   item.rdata = rx_frame[31:0];
+            item.rdata = rx_frame[31:0];
             `uvm_info("SPI_DRV", $sformatf("READ  addr=0x%02h data=0x%08h",
                         item.addr, item.rdata), UVM_MEDIUM)
         end

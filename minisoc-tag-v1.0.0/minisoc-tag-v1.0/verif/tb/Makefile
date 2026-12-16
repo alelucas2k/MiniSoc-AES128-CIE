@@ -51,6 +51,21 @@ run_mem_smoke:
 
 run_dut_cfg:
 	./simv +UVM_VERBOSITY=UVM_MEDIUM +UVM_TESTNAME=dut_cfg_test +WAVE=dut_cfg -l dut_cfg_test.log
+
+# T-MEM-BOUND: enderecos limite + blocos aleatorios com readback
+run_mem_sanity:
+	./simv +UVM_VERBOSITY=UVM_LOW +UVM_TESTNAME=mem_sanity_test +WAVE=mem_sanity -l mem_sanity_test.log
+
+# T-MEM-OWN: escrita externa ignorada com MEM_SEL_AES = 1
+run_mem_owner:
+	./simv +UVM_VERBOSITY=UVM_LOW +UVM_TESTNAME=mem_owner_test +WAVE=mem_owner -l mem_owner_test.log
+
+
+
+
+
+
+
 	
 # Abre a simulação de forma interativa na GUI (Verdi ou DVE)
 gui:

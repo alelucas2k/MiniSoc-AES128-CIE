@@ -1,8 +1,3 @@
-`include "rst_init_seq.sv"
-`include "spi_base_seq.sv"
-`include "spi_aes_cfg_seq.sv"
-`include "spi_pll_cfg_seq.sv"
-
 import minisoc_env_pkg::*;
 
 //teste de config do basica do dut

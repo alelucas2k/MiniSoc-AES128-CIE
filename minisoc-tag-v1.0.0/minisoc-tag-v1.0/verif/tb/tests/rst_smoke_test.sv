@@ -1,8 +1,3 @@
-`ifndef RST_SMOKE_TEST_SV
-`define RST_SMOKE_TEST_SV
-
-`include "rst_smoke_seq.sv"
-`include "rst_smoke_seq.sv"
 import minisoc_env_pkg::*; 
 
 class rst_smoke_test extends uvm_test;
@@ -57,5 +52,3 @@ class rst_smoke_test extends uvm_test;
     endtask
 
 endclass : rst_smoke_test
-
-`endif

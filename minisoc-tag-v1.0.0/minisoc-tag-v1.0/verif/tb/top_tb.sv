@@ -7,10 +7,27 @@ import clk_pll_agent_pkg::*;
 import spi_agent_pkg::*;
 import mem_agent_pkg::*;
 
+// Sequences 
+`include "rst_init_seq.sv"
+`include "rst_smoke_seq.sv"
+`include "spi_smoke_seq.sv"
+`include "mem_smoke_seq.sv"
+`include "spi_base_seq.sv"
+`include "spi_aes_cfg_seq.sv"
+`include "spi_pll_cfg_seq.sv"
+`include "spi_mem_owner_seq.sv"     
+`include "mem_base_seq.sv"          
+`include "mem_load_blocks_seq.sv"  
+`include "mem_read_blocks_seq.sv"   
+`include "mem_bound_seq.sv"         
+
+// Testes
 `include "spi_smoke_test.sv"
 `include "rst_smoke_test.sv"
 `include "mem_smoke_test.sv"
 `include "dut_cfg_test.sv"
+`include "mem_sanity_test.sv"       
+`include "mem_owner_test.sv"        
 
 module top_tb;
 
