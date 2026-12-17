@@ -1,14 +1,3 @@
-// ----------------------------------------------------------------------------
-// Monitor SPI: observador passivo dos 4 fios.
-//
-// LOGICA DE FUNCIONAMENTO:
-//   1. Espera o cs_n descer (inicio de um frame).
-//   2. A cada SUBIDA de sclk amostra mosi e miso (mesma borda em que o DUT
-//      amostra o mosi), acumulando os 40 bits de cada lado.
-//   3. Depois de 40 bits, decodifica o frame do mosi (rwb/addr/data) e
-//      guarda os bits [31:0] do miso em rdata.
-//   4. Publica UM item POR FRAME no analysis port.
-// ----------------------------------------------------------------------------
 class spi_monitor extends uvm_monitor;
     `uvm_component_utils(spi_monitor)
 
@@ -45,18 +34,18 @@ class spi_monitor extends uvm_monitor;
                 miso_frame = {miso_frame[38:0], vif.miso};
             end
 
-            // 3. Decodifica os campos do frame observado
+            // 3. fatia os campos do frame observado
             item       = spi_seq_item::type_id::create("item", this);
             item.rwb   = mosi_frame[39];
             item.addr  = mosi_frame[38:33];
             item.wdata = mosi_frame[31:0];
-            item.rdata = miso_frame[31:0]; // so tem significado no frame B
+            item.rdata = miso_frame[31:0]; 
 
             `uvm_info("SPI_MON", $sformatf(
                 "Frame capturado: rwb=%0b addr=0x%02h wdata=0x%08h miso[31:0]=0x%08h",
                 item.rwb, item.addr, item.wdata, item.rdata), UVM_MEDIUM)
 
-            // 4. Publica para os componentes de analise
+            // 4. Publica para os componentes 
             ap.write(item);
 
             // Espera o fim do frame para nao recomecar no meio

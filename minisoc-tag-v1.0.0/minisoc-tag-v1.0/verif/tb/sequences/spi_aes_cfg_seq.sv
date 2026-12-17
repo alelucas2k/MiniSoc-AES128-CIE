@@ -1,8 +1,3 @@
-//configuracao basica do aes pelo spi
-// programar registradores e depois ler cada registrador de volta 
-//bit start em 0 -> configura e n dispara o aes
-// como os enderecos de 0x00 até 0x0b sao consecutivos da pra usar array e percorrer dentro
-
 class spi_aes_cfg_seq extends spi_base_seq;
     `uvm_object_utils(spi_aes_cfg_seq)
 

@@ -30,4 +30,8 @@ interface clk_pll_if;
         (!pll_locked) |-> (sys_clk === 1'b0);
     endproperty
 
+    a_sys_clk_gated_until_lock: assert property (p_sys_clk_gated_until_lock)
+        else $error("A-02: sys_clk ativo com PLL_LOCKED=0 -- viola o REQ-PLL-01");
+    c_pll_not_locked: cover property (@(posedge clk) disable iff (rst_n !== 1'b1) (!pll_locked));
+
 endinterface: clk_pll_if

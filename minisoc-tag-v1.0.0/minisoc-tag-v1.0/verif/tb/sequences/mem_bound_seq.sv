@@ -1,15 +1,3 @@
-// ----------------------------------------------------------------------------
-// Endereco limite da memoria (ST-MEM-02).
-//
-// Para cada passe:
-//   1. escreve um padrao diferente em cada endereco limite;
-//   2. le todos de volta e compara.
-// Escrever TODOS antes de ler pega erro de endereco: se uma escrita cair
-// no lugar errado, ela sobrescreve outro limite e a releitura dele falha.
-//
-// Padrao do passe 0: {16'hA5A5, 6'b0, endereco}  -> unico por endereco
-// Padrao do passe 1: complemento do passe 0       -> cada bit em 0 e em 1
-// ----------------------------------------------------------------------------
 class mem_bound_seq extends mem_base_seq;
     `uvm_object_utils(mem_bound_seq)
 

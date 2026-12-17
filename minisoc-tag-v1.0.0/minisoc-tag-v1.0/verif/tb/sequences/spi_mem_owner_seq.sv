@@ -1,12 +1,3 @@
-// ----------------------------------------------------------------------------
-// Troca o dono da memoria via SPI (bit MEM_SEL_AES de SYSTEM_CONTROL).
-//
-//   aes_owner = 1 -> AES e o dono; a interface externa fica sem efeito
-//   aes_owner = 0 -> interface externa e a dona (valor apos o reset)
-//
-// Read-modify-write: le SYSTEM_CONTROL, muda so o bit 0 e escreve de volta,
-// preservando PLL_ENABLE e PLL_DIV_SEL. Depois confere por readback.
-// ----------------------------------------------------------------------------
 class spi_mem_owner_seq extends spi_base_seq;
     `uvm_object_utils(spi_mem_owner_seq)
 

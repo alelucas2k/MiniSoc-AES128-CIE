@@ -75,7 +75,7 @@ class dut_cfg_test extends uvm_test;
                 pll_seq.start(env.s_agt.sqr);
         end
 
-        #100ns //esperar os monitores publicarem os ultimos itens 
+        #100ns; //esperar os monitores publicarem os ultimos itens 
 
         //monitor de clock deve ter publicado pelo menos 5 itens
         // 1 do clk de referencia + 1 por lock do pll nos 4 divisores

@@ -1,6 +1,3 @@
-`ifndef MINISOC_ENV_PKG_SV
-`define MINISOC_ENV_PKG_SV
-
 package minisoc_env_pkg;
     import uvm_pkg::*;
     `include "uvm_macros.svh"
@@ -16,8 +13,8 @@ package minisoc_env_pkg;
     `include "clk_listener.sv"
     `include "spi_listener.sv"
     `include "mem_listener.sv"
+    `include "aes_ref_item.sv"      
+    `include "aes_refmod.sv" 
     `include "minisoc_environment.sv"
 
 endpackage : minisoc_env_pkg
-
-`endif

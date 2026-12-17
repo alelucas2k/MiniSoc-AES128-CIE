@@ -1,9 +1,3 @@
-// ----------------------------------------------------------------------------
-// Leitura de blocos AES da memoria pela interface externa.
-//
-// O teste preenche first_block e num_blocks antes do start. Ao final,
-// blocks[] tem os 128 bits lidos de cada bloco, na mesma ordem.
-// ----------------------------------------------------------------------------
 class mem_read_blocks_seq extends mem_base_seq;
     `uvm_object_utils(mem_read_blocks_seq)
 

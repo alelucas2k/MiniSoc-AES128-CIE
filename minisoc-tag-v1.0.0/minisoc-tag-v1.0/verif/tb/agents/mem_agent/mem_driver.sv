@@ -1,16 +1,3 @@
-// ----------------------------------------------------------------------------
-// Driver MEMORY DATA: o TB faz o papel do mestre externo da memoria.
-//
-// LOGICA DE FUNCIONAMENTO (um item por vez):
-//   borda N  : driver coloca addr/wdata/wr_en nos pinos e sobe tb_valid.
-//   borda N+1: a MEMORIA captura o acesso (escreve, ou registra a leitura).
-//              O driver ja baixa tb_valid e wr_en.
-//   borda N+2: (so na leitura) o dado registrado esta estavel em rdata;
-//              o driver copia para item.rdata e devolve para a sequence.
-//
-// Lembrete de sistema: este caminho so funciona quando MEM_SEL_AES = 0
-// (interface externa dona da memoria), que e o valor apos o reset.
-// ----------------------------------------------------------------------------
 class mem_driver extends uvm_driver #(mem_seq_item);
     `uvm_component_utils(mem_driver)
 

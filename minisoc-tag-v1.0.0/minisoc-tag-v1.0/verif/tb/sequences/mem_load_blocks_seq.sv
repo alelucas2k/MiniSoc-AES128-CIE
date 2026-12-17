@@ -1,10 +1,3 @@
-// ----------------------------------------------------------------------------
-// Carga de blocos AES na memoria pela interface externa.
-//
-// Escreve num_blocks blocos de 128 bits a partir do bloco first_block.
-// Os dados ficam em blocks[], para o teste usar como valor esperado depois
-// (e, em dezembro, como entrada do modelo de referencia).
-// ----------------------------------------------------------------------------
 class mem_load_blocks_seq extends mem_base_seq;
     `uvm_object_utils(mem_load_blocks_seq)
 

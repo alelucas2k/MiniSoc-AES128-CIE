@@ -1,11 +1,10 @@
 class spi_seq_item extends uvm_sequence_item;
 
-    // Campos de estimulo (randomizados pela sequence, usados pelo driver)
     rand bit        rwb;    // 0 = write, 1 = read (bit 39 do frame)
     rand bit [5:0]  addr;   // endereco do registrador (bits 38:33)
     rand bit [31:0] wdata;  // payload de escrita (bits 31:0)
 
-    // Campo de resposta (preenchido pelo driver na leitura, ou pelo monitor
+    //resposta preenchido pelo driver na leitura, ou pelo monitor
     // com os bits [31:0] capturados no miso)
     bit [31:0] rdata;
 

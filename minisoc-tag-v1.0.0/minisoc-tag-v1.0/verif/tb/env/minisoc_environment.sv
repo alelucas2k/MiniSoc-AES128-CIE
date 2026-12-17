@@ -1,32 +1,3 @@
-// Arquivo: verif/tb/env/minisoc_environment.sv
-`ifndef MINISOC_ENVIRONMENT_SV
-`define MINISOC_ENVIRONMENT_SV
-
-// ----------------------------------------------------------------------------
-// Environment do MiniSoC AES.
-//
-// Monta os agents e os listeners (camada de analise) e liga os analysis
-// ports. O teste nao instancia agent nenhum: ele so cria os objetos de
-// configuracao, publica no uvm_config_db no caminho "env.<agente>" e
-// instancia este environment.
-//
-// CHAVES DE HABILITACAO (use_*)
-//   Nem todo teste precisa dos quatro agents, e um agent criado sem o seu
-//   cfg correspondente morre com uvm_fatal no build_phase. Por isso cada
-//   agent tem uma chave.
-//
-//   O reset e o clock vem LIGADOS por padrao: sao a base minima de qualquer
-//   teste (sem reset o banco SPI fica em X, sem clock nada anda). O SPI e a
-//   memoria vem DESLIGADOS e o teste liga o que for usar.
-//
-//   Como ligar, no build_phase do teste, LOGO APOS o create do env:
-//
-//       env = minisoc_environment::type_id::create("env", this);
-//       env.use_spi = 1;
-//
-//   Isso funciona porque o build_phase e top-down: o build_phase do teste
-//   roda inteiro antes do build_phase do environment.
-// ----------------------------------------------------------------------------
 class minisoc_environment extends uvm_env;
     `uvm_component_utils(minisoc_environment)
 
@@ -47,6 +18,10 @@ class minisoc_environment extends uvm_env;
     clk_listener  c_list;
     spi_listener  s_list;
     mem_listener  m_list;
+
+    // --- modelo de referencia (criado quando SPI e memoria estao ligados) ---
+    aes_refmod                           aes_rm;
+    uvm_tlm_analysis_fifo #(aes_ref_item) exp_fifo;  
 
     function new(string name = "minisoc_environment", uvm_component parent = null);
         super.new(name, parent);
@@ -74,18 +49,29 @@ class minisoc_environment extends uvm_env;
             m_agt  = mem_agent::type_id::create("m_agt", this);
             m_list = mem_listener::type_id::create("m_list", this);
         end
+
+        // O refmod precisa das duas entradas: configuracao (SPI) e dados (memoria)
+        if (use_spi && use_mem) begin
+            aes_rm   = aes_refmod::type_id::create("aes_rm", this);
+            exp_fifo = new("exp_fifo", this);
+        end
     endfunction
 
     virtual function void connect_phase(uvm_phase phase);
         super.connect_phase(phase);
 
-        // Cada monitor publica no seu listener. Quando o scoreboard entrar,
-        // ele assina estes mesmos analysis ports, em paralelo com os
-        // listeners -- nao em serie depois deles.
+        // Cada monitor publica no seu listener. 
         if (use_rst) r_agt.ap.connect(r_list.analysis_export);
         if (use_clk) c_agt.ap.connect(c_list.analysis_export);
         if (use_spi) s_agt.ap.connect(s_list.analysis_export);
         if (use_mem) m_agt.ap.connect(m_list.analysis_export);
+
+        // refmod
+        if (use_spi && use_mem) begin
+            s_agt.ap.connect(aes_rm.spi_fifo.analysis_export);
+            m_agt.ap.connect(aes_rm.mem_imp);
+            aes_rm.ap_expected.connect(exp_fifo.analysis_export);
+        end
     endfunction
 
     virtual function void end_of_elaboration_phase(uvm_phase phase);
@@ -94,5 +80,3 @@ class minisoc_environment extends uvm_env;
     endfunction
 
 endclass : minisoc_environment
-
-`endif

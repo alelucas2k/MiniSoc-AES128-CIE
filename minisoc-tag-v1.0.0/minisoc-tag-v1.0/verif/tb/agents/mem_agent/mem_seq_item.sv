@@ -1,13 +1,3 @@
-// ----------------------------------------------------------------------------
-// Transacao da interface MEMORY DATA: um acesso (read OU write) a uma
-// palavra de 32 bits da SRAM.
-//
-// CAMINHO DE DADOS (estimulo):
-//   sequence cria e randomiza -> sequencer -> driver -> pinos da mem_if -> DUT.
-//   Na leitura, o driver espera a latencia de 1 ciclo da memoria e devolve
-//   o dado em rdata (mesmo objeto, visivel na sequence apos finish_item).
-//
-// ----------------------------------------------------------------------------
 class mem_seq_item extends uvm_sequence_item;
 
     // Estimulo

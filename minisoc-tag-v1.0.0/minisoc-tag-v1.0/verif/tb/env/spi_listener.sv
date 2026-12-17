@@ -1,17 +1,3 @@
-// Arquivo: verif/tb/env/spi_listener.sv
-`ifndef SPI_LISTENER_SV
-`define SPI_LISTENER_SV
-
-// ----------------------------------------------------------------------------
-// Listener do agente de SPI.
-//
-// CAMINHO DE DADOS:
-//   fios da spi_if -> spi_monitor -> analysis port -> ESTE listener
-//
-// O uvm_subscriber ja traz um analysis_export pronto e obriga a implementar
-// a funcao write(), que e chamada uma vez por item publicado pelo monitor.
-//
-// ----------------------------------------------------------------------------
 class spi_listener extends uvm_subscriber #(spi_seq_item);
     `uvm_component_utils(spi_listener)
 
@@ -30,5 +16,3 @@ class spi_listener extends uvm_subscriber #(spi_seq_item);
     endfunction
 
 endclass : spi_listener
-
-`endif

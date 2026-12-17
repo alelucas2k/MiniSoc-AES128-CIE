@@ -1,16 +1,3 @@
-// ----------------------------------------------------------------------------
-// Sequence base da MEMORY DATA: acesso por palavra e por bloco AES.
-//
-// CAMINHO DE DADOS de uma chamada write_word/read_word:
-//   tarefa cria 1 mem_seq_item -> sequencer -> mem_driver -> pinos da mem_if
-//   - write: o driver apresenta addr/wdata/wr_en por 1 ciclo de mem_clk.
-//   - read : o driver espera a latencia de 1 ciclo e devolve o dado em
-//            item.rdata, no mesmo objeto.
-//
-// Bloco AES: 4 palavras seguidas. O bloco b ocupa as palavras 4b..4b+3,
-// e a palavra 4b guarda os bits [127:96] (Block Guide, secao 7.1).
-// So funciona com MEM_SEL_AES = 0 (interface externa dona da memoria).
-// ----------------------------------------------------------------------------
 class mem_base_seq extends uvm_sequence #(mem_seq_item);
     `uvm_object_utils(mem_base_seq)
 

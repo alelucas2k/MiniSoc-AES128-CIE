@@ -14,6 +14,7 @@ import mem_agent_pkg::*;
 `include "mem_smoke_seq.sv"
 `include "spi_base_seq.sv"
 `include "spi_aes_cfg_seq.sv"
+`include "spi_aes_start_seq.sv"
 `include "spi_pll_cfg_seq.sv"
 `include "spi_mem_owner_seq.sv"     
 `include "mem_base_seq.sv"          
@@ -28,6 +29,9 @@ import mem_agent_pkg::*;
 `include "dut_cfg_test.sv"
 `include "mem_sanity_test.sv"       
 `include "mem_owner_test.sv"        
+`include "aes_base_test.sv"       
+`include "aes_e2e_test.sv"          
+`include "aes_modes_test.sv"
 
 module top_tb;
 
